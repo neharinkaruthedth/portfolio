@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Science Portfolio</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --accent: #2563eb;
+        --accent-soft: #dbeafe;
+        --border: #e5e7eb;
+        --shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        line-height: 1.7;
+      }
+
+      .container {
+        width: min(1100px, 92%);
+        margin: 0 auto;
+      }
+
+      /* Sticky navigation */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(248, 250, 252, 0.95);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.85rem 0;
+      }
+
+      .brand {
+        font-weight: 700;
+        letter-spacing: 0.3px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--muted);
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: color 0.25s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--accent);
+      }
+
+      section {
+        padding: 4.5rem 0;
+      }
+
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+        margin-bottom: 0.85rem;
+      }
+
+      h2 {
+        font-size: clamp(1.55rem, 2vw, 2rem);
+      }
+
+      p {
+        color: var(--muted);
+      }
+
+      /* Home */
+      .hero {
+        min-height: 74vh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 5vw, 3.3rem);
+      }
+
+      .hero .role {
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+
+      .hero .tagline {
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .section-intro {
+        max-width: 780px;
+        margin-bottom: 1.4rem;
+      }
+
+      .grid {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.2rem;
+        box-shadow: var(--shadow);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.11);
+      }
+
+      .skill-list {
+        margin-top: 0.6rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      .pill {
+        font-size: 0.85rem;
+        background: var(--accent-soft);
+        color: #1d4ed8;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+
+      .project-card h3,
+      .small-card h3 {
+        margin-bottom: 0.45rem;
+      }
+
+      .project-card ul,
+      .small-card ul {
+        list-style: none;
+        margin-top: 0.6rem;
+      }
+
+      .project-card li,
+      .small-card li {
+        margin-bottom: 0.4rem;
+      }
+
+      .label {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      a.inline-link {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a.inline-link:hover,
+      a.inline-link:focus-visible {
+        text-decoration: underline;
+      }
+
+      .split-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+
+      footer {
+        padding: 1.3rem 0 2rem;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        color: var(--muted);
+      }
+
+      @media (max-width: 740px) {
+        .nav-wrap {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        section {
+          padding: 3.5rem 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header" id="home">
+      <nav class="container nav-wrap" aria-label="Primary">
+        <p class="brand">Your Name</p>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <p class="role">Aspiring Data Scientist</p>
+          <h1>Your Name</h1>
+          <p class="tagline">
+            Turning data into meaningful insights and intelligent solutions
+          </p>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <h2>About Me</h2>
+          <p class="section-intro">
+            My journey into data science started with curiosity about how numbers can tell stories.
+            As a student, I began by exploring spreadsheets, then moved to Python and SQL to solve
+            practical problems with real datasets.
+          </p>
+          <p class="section-intro">
+            I chose data science because it combines analytical thinking, creativity, and impact.
+            I enjoy transforming messy data into actionable insights that support better decisions.
+          </p>
+          <p class="section-intro">
+            Currently, I am learning machine learning workflows, model evaluation techniques,
+            feature engineering, and improving my Python stack with libraries like pandas,
+            NumPy, and scikit-learn.
+          </p>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="container">
+          <h2>Skills</h2>
+          <div class="grid skills-grid">
+            <article class="card">
+              <h3>Programming</h3>
+              <div class="skill-list">
+                <span class="pill">Python</span>
+                <span class="pill">SQL</span>
+              </div>
+            </article>
+            <article class="card">
+              <h3>Data Analysis</h3>
+              <div class="skill-list">
+                <span class="pill">Pandas</span>
+                <span class="pill">NumPy</span>
+                <span class="pill">EDA</span>
+              </div>
+            </article>
+            <article class="card">
+              <h3>Machine Learning</h3>
+              <div class="skill-list">
+                <span class="pill">Supervised</span>
+                <span class="pill">Unsupervised</span>
+              </div>
+            </article>
+            <article class="card">
+              <h3>Tools</h3>
+              <div class="skill-list">
+                <span class="pill">Git</span>
+                <span class="pill">Jupyter</span>
+                <span class="pill">Power BI</span>
+                <span class="pill">Tableau</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="container">
+          <h2>Projects</h2>
+          <div class="grid projects-grid">
+            <article class="card project-card">
+              <h3>Customer Churn Prediction</h3>
+              <ul>
+                <li><span class="label">Problem Statement:</span> Predict which customers are likely to leave a subscription service.</li>
+                <li><span class="label">Dataset:</span> Telco customer behavior and account details dataset.</li>
+                <li><span class="label">Approach:</span> Data cleaning, class balancing, feature encoding, and model comparison.</li>
+                <li><span class="label">Model Used:</span> Logistic Regression and Random Forest.</li>
+                <li><span class="label">Result:</span> Achieved strong recall for churn class with balanced F1 score.</li>
+                <li><span class="label">Key Learning:</span> Proper feature engineering and evaluation metrics are crucial for imbalanced datasets.</li>
+                <li><span class="label">GitHub:</span> <a class="inline-link" href="https://github.com/yourname/churn-prediction" target="_blank" rel="noopener noreferrer">View Project</a></li>
+              </ul>
+            </article>
+
+            <article class="card project-card">
+              <h3>House Price Prediction</h3>
+              <ul>
+                <li><span class="label">Problem Statement:</span> Estimate house prices based on location and property features.</li>
+                <li><span class="label">Dataset:</span> Real estate housing dataset with numerical and categorical features.</li>
+                <li><span class="label">Approach:</span> EDA, missing value treatment, one-hot encoding, and regression pipeline.</li>
+                <li><span class="label">Model Used:</span> Linear Regression and Gradient Boosting Regressor.</li>
+                <li><span class="label">Result:</span> Reduced prediction error and improved R² after feature transformation.</li>
+                <li><span class="label">Key Learning:</span> Data preprocessing significantly impacts regression model performance.</li>
+                <li><span class="label">GitHub:</span> <a class="inline-link" href="https://github.com/yourname/house-price-prediction" target="_blank" rel="noopener noreferrer">View Project</a></li>
+              </ul>
+            </article>
+
+            <article class="card project-card">
+              <h3>Customer Segmentation</h3>
+              <ul>
+                <li><span class="label">Problem Statement:</span> Group customers into segments for targeted marketing strategies.</li>
+                <li><span class="label">Dataset:</span> Mall customer demographics and spending behavior dataset.</li>
+                <li><span class="label">Approach:</span> Feature scaling, elbow method, silhouette analysis, and cluster profiling.</li>
+                <li><span class="label">Model Used:</span> K-Means Clustering.</li>
+                <li><span class="label">Result:</span> Identified meaningful customer clusters based on income and spending patterns.</li>
+                <li><span class="label">Key Learning:</span> Unsupervised learning can reveal hidden patterns for business decisions.</li>
+                <li><span class="label">GitHub:</span> <a class="inline-link" href="https://github.com/yourname/customer-segmentation" target="_blank" rel="noopener noreferrer">View Project</a></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="certifications">
+        <div class="container">
+          <h2>Certifications / Courses</h2>
+          <div class="grid split-grid">
+            <article class="card small-card">
+              <h3>Machine Learning Specialization</h3>
+              <ul>
+                <li><span class="label">Platform:</span> Coursera</li>
+                <li><span class="label">Key Takeaway:</span> Built a solid foundation in supervised and unsupervised learning concepts.</li>
+              </ul>
+            </article>
+            <article class="card small-card">
+              <h3>Data Analysis with Python</h3>
+              <ul>
+                <li><span class="label">Platform:</span> freeCodeCamp</li>
+                <li><span class="label">Key Takeaway:</span> Improved practical skills in cleaning, transforming, and visualizing data.</li>
+              </ul>
+            </article>
+            <article class="card small-card">
+              <h3>SQL for Data Science</h3>
+              <ul>
+                <li><span class="label">Platform:</span> Udemy</li>
+                <li><span class="label">Key Takeaway:</span> Learned advanced querying techniques for analytics workflows.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="achievements">
+        <div class="container">
+          <h2>Achievements</h2>
+          <div class="grid split-grid">
+            <article class="card small-card"><p>Secured top 10 position in a university data analytics hackathon.</p></article>
+            <article class="card small-card"><p>Presented a mini research project on predictive modeling at a student tech fest.</p></article>
+            <article class="card small-card"><p>Contributed to an open-source data cleaning notebook used by peers.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="blog">
+        <div class="container">
+          <h2>Blog / Learning</h2>
+          <div class="grid split-grid">
+            <article class="card small-card">
+              <h3>How K-Means Works Intuitively</h3>
+              <p>
+                A beginner-friendly explanation of clustering using distance and centroid updates,
+                with practical tips for choosing the number of clusters.
+              </p>
+            </article>
+            <article class="card small-card">
+              <h3>What I Learned from My First ML Project</h3>
+              <p>
+                Reflections on data preprocessing mistakes, model evaluation lessons, and how
+                iteration improved project outcomes.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <h2>Contact</h2>
+          <p>Email: <a class="inline-link" href="mailto:yourname@email.com">yourname@email.com</a></p>
+          <p>LinkedIn: <a class="inline-link" href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener noreferrer">linkedin.com/in/yourname</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">© 2026 Your Name. All rights reserved.</div>
+    </footer>
+  </body>
+</html>
